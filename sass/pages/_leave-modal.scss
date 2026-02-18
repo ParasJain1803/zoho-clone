@@ -1,0 +1,270 @@
+@use "../abstracts" as *;
+@use "sass:color";
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba($navy-blue, 0.3);
+  @include flex-center;
+  z-index: 1000;
+  padding: 16px;
+  display: none;
+
+  &.active {
+    display: flex;
+  }
+}
+
+.modal {
+  background: $gray;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 860px;
+  box-shadow: 0 24px 64px rgba($black, 0.22);
+  @include flex-column;
+  overflow-y: auto;
+  max-height: 90vh;
+
+  @include tablet {
+    max-height: none;
+    overflow: hidden;
+  }
+
+  &__header {
+    @include flex(space-between, center);
+    padding: 16px 24px;
+    background: $white;
+    border-bottom: 1px solid $light-gray;
+  }
+
+  &__title {
+    font-size: remCalc(15px);
+    font-weight: 600;
+    color: $navy-blue;
+  }
+
+  &__close {
+    @include box(30px);
+    border: 1px solid $light-gray;
+    border-radius: 6px;
+    background: $white;
+    cursor: pointer;
+    @include flex-center;
+    color: $navy-blue;
+    font-size: remCalc(16px);
+  }
+
+  &__body {
+    padding: 15px;
+    flex: 1;
+    overflow-y: auto;
+
+    @include tablet {
+      padding: 20px 24px;
+      overflow: visible;
+    }
+  }
+
+  &__footer {
+    padding: 14px 24px;
+    background: $white;
+    border-top: 1px solid $light-gray;
+    @include flex(flex-start, stretch, column-reverse, 10px);
+
+    .btn {
+      width: 100%;
+    }
+
+    @include tablet {
+      @include flex(flex-start, center, row, 10px);
+
+      .btn {
+        width: auto;
+      }
+    }
+  }
+}
+
+.leave-card {
+  background: $white;
+  border-radius: 8px;
+  padding: 15px;
+  border: 1px solid $light-gray;
+
+  @include tablet {
+    padding: 24px 28px 28px;
+  }
+
+  &__heading {
+    font-size: remCalc(14px);
+    font-weight: 600;
+    color: $navy-blue;
+    margin-bottom: 24px;
+  }
+}
+
+.form {
+  background: $white;
+  padding: 30px;
+  width: 400px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba($black, 0.1);
+
+  &__heading {
+    text-align: left;
+    margin-bottom: 20px;
+  }
+
+  &-group {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 8px;
+    margin-bottom: 20px;
+
+    @include tablet {
+      grid-template-columns: 160px 1fr;
+      column-gap: 20px;
+    }
+
+    &__label {
+      font-size: remCalc(13px);
+      color: $dark-gray;
+      font-weight: 500;
+      padding-top: 0;
+
+      @include tablet {
+        padding-top: 9px;
+      }
+    }
+
+    &__required {
+      color: $red;
+      margin-left: 2px;
+    }
+
+    &__controls {
+      @include flex(flex-start, stretch, column, 12px);
+      width: 100%;
+
+      .form-datepicker,
+      .form-select {
+        width: 100%;
+      }
+
+      @include tablet {
+        @include flex(flex-start, flex-start, row, 12px);
+        width: auto;
+
+        .form-datepicker {
+          flex: 1;
+          width: auto;
+        }
+      }
+    }
+  }
+
+  &-select {
+    width: 100%;
+    padding: 7px 11px;
+    font-size: 13px;
+    color: $dark-gray;
+    border: 1px solid $light-gray;
+    border-radius: 6px;
+    height: 36px;
+
+    &:focus {
+      outline: none;
+      border-color: $blue;
+      box-shadow: 0 0 0 3px rgba($blue, 0.12);
+    }
+  }
+
+  &-datepicker {
+    position: relative;
+    flex: 1;
+
+    &__input {
+      width: 100%;
+      padding: 7px 11px;
+      font-size: 12.5px;
+      border: 1px solid $light-gray;
+      border-radius: 6px;
+      background: $white;
+      height: 36px;
+      font-family: inherit;
+
+      &:focus {
+        outline: none;
+        border-color: $blue;
+        box-shadow: 0 0 0 3px rgba($blue, 0.12);
+      }
+    }
+  }
+
+  /* ── BLOCK:&-textarea ── */
+  &-textarea {
+    width: 100%;
+    padding: 9px 11px;
+    font-size: 13px;
+    color: $dark-gray;
+    border: 1px solid $light-gray;
+    border-radius: 6px;
+    background: $white;
+    resize: vertical;
+    min-height: 88px;
+    font-family: inherit;
+    line-height: 1.5;
+
+    &:focus {
+      outline: none;
+      border-color: $blue;
+      box-shadow: 0 0 0 3px rgba($blue, 0.12);
+    }
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 22px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.15s;
+
+  &--primary {
+    background: $blue;
+    color: $white;
+    border-color: $blue;
+  }
+
+  &--secondary {
+    background: $white;
+    color: $dark-gray;
+    border-color: $light-gray;
+  }
+}
+
+.checkbox-item {
+  @include flex(flex-start, center, row, 8px);
+  cursor: pointer;
+
+  &__label {
+    font-size: remCalc(14px);
+    color: $dark-gray;
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .half-day-checkbox {
+    @include box(16px);
+    margin: 0;
+    cursor: pointer;
+  }
+}

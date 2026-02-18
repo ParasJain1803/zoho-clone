@@ -1,0 +1,24 @@
+@font-face {
+  font-family: "inter-regular";
+  src: url("/assets/font/Inter-Regular.woff") format("woff");
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "inter-bold";
+  src: url("/assets/font/Inter-Bold.woff") format("woff");
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "inter-semibold";
+  src: url("/assets/font/Inter-Medium.woff") format("woff");
+  font-style: normal;
+  font-display: swap;
+}
+
+$font-regular: "inter-regular";
+$font-bold: "inter-bold";
+$font-semibold: "inter-semibold";

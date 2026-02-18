@@ -1,0 +1,131 @@
+@use "../abstracts" as *;
+@use "../base" as *;
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+  margin-top: 10px;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  @include large {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.card {
+  background-color: $white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba($black, 0.04);
+  @include flex(space-between, stretch, column, 25px);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  border: 1px solid transparent;
+
+  @include tablet {
+    padding: 24px;
+    gap: 30px;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba($black, 0.08);
+    border-color: rgba($blue, 0.1);
+  }
+
+  &__top {
+    @include flex(flex-start, center, column, 15px);
+    text-align: center;
+
+    @include tablet {
+      gap: 20px;
+    }
+
+    &--title {
+      font-size: 15px;
+      font-family: $font-semibold;
+      color: $dark-gray;
+      margin: 0;
+
+      @include tablet {
+        font-size: 16px;
+      }
+    }
+  }
+
+  &__icon-box {
+    @include box(50px);
+    border-radius: 12px;
+    @include flex-center;
+
+    @include tablet {
+      @include box(60px);
+    }
+
+    &.cmp {
+      background-color: rgba($light-green, 0.4);
+      .card__icon-text {
+        color: $light-green;
+        font-family: $font-bold;
+        font-size: 16px;
+
+        @include tablet {
+          font-size: 18px;
+        }
+      }
+    }
+
+    &.myday {
+      background-color: $light-blue;
+    }
+
+    &.pto {
+      background-color: $light-blue;
+    }
+  }
+
+  &__bottom {
+    @include flex(space-between, flex-end);
+  }
+
+  &__stat {
+    @include flex(flex-start, stretch, column, 6px);
+
+    @include tablet {
+      gap: 8px;
+    }
+
+    &--label {
+      font-size: 13px;
+      color: $dark-gray;
+
+      @include tablet {
+        font-size: 14px;
+      }
+    }
+
+    &--value {
+      font-size: 18px;
+      font-family: $font-bold;
+      color: $dark-gray;
+
+      @include tablet {
+        font-size: 20px;
+      }
+
+      &.highlight {
+        color: $green;
+      }
+    }
+
+    &--value-group {
+      @include flex(flex-start, center, row, 6px);
+    }
+  }
+}

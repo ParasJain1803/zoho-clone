@@ -1,0 +1,130 @@
+@use "../abstracts" as *;
+@use "../base" as *;
+
+.tabs {
+  @include flex(center, center, column, 15px);
+  padding: 15px 0;
+  text-align: center;
+
+  @include tablet {
+    @include flex(space-between, center, row);
+    text-align: left;
+  }
+
+  &__left {
+    width: 100%;
+
+    @include tablet {
+      width: auto;
+    }
+
+    &--text {
+      color: $dark-gray;
+      font-size: 14px;
+      .leaveNum,
+      .absentNum {
+        color: $black;
+        font-family: $font-bold;
+      }
+    }
+  }
+
+  &__middle {
+    @include flex(center, center, column, 15px);
+    width: 100%;
+
+    @include tablet {
+      @include flex(center, center, row, 15px);
+      width: auto;
+    }
+
+    &--nav {
+      @include flex(center, center);
+      background-color: $white;
+      border: 1px solid $light-gray;
+      border-radius: 4px;
+      overflow: hidden;
+
+      .nav-arrow {
+        padding: 5px 10px;
+        cursor: pointer;
+        color: $blue;
+        font-family: $font-bold;
+      }
+
+      .nav-calendar {
+        @include flex(center, center);
+        padding: 5px 8px;
+        border-left: 1px solid $light-gray;
+        border-right: 1px solid $light-gray;
+        color: $dark-gray;
+      }
+    }
+
+    &--text {
+      font-size: 15px;
+      font-family: $font-semibold;
+      color: $black;
+    }
+  }
+
+  &__right {
+    @include flex(center, center, row, 12px);
+    width: 100%;
+
+    @include tablet {
+      justify-content: flex-end;
+      width: auto;
+    }
+
+    &--icons {
+      display: none;
+
+      @include tablet {
+        @include flex(center, center);
+        background-color: $white;
+        border: 1px solid $light-gray;
+        border-radius: 4px;
+        overflow: hidden;
+      }
+
+      .icon-box {
+        @include flex(center, center);
+        padding: 6px 10px;
+        cursor: pointer;
+        color: $dark-gray;
+
+        &.active {
+          background-color: $blue;
+          color: $white;
+        }
+      }
+    }
+
+    &--cta {
+      background-color: $blue;
+      color: $white;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 4px;
+      font-family: $font-semibold;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      width: 100%;
+
+      @include tablet {
+        width: auto;
+      }
+    }
+
+    &--dots {
+      @include flex-center;
+      @include box(32px);
+      background-color: $white;
+      border: 1px solid $light-gray;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+  }
+}

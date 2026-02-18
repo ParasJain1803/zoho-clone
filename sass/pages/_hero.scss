@@ -1,0 +1,14 @@
+@use "../abstracts" as *;
+
+.main-wrapper {
+  background-color: $gray;
+  padding: 10px 15px;
+
+  @include tablet {
+    padding: 15px 25px;
+  }
+
+  @include large {
+    padding: 20px 40px;
+  }
+}
